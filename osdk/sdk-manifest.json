@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-314-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco3141",
+  "ontologySha256": "ac4e289062871056483077594ff0d7719dc3ceb66dbcca3971530dbd2a5621c1",
+  "ontologyMetadataSha256": "5465083bb04e2535f0e3e96f1beab6db2969fedf78792a60682a5401529ad2d6",
+  "sdkTreeSha256": "4fbcc589926e5ae91480b9f2a2af8db8250526f528246ba0cea0404927e3a05b",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "81020f87ee97913cbd89a043027826fc6ded3292ea88351d6e2d5ba46d91ff82"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e1998f5593211f2557c45942bdf5361ad84890c5efac7a59ff9f57ce760af526"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "86f902a41f42b067e0b794265c40562b264a4408a272c1b55a1071ae6a340bd4"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernorGate.ts",
+      "sha256": "cea85f8673e1382fe074c0bff5ffe9c677762d3ffa55d08ed1919f31a475a2ba"
+    },
+    {
+      "path": "sdk/ontology/actions/collectFieldSample.ts",
+      "sha256": "de1807357c4667781b101bdaaa41b94f0d17455c6066695008b776c187d6406a"
+    },
+    {
+      "path": "sdk/ontology/actions/haltFieldLabActor.ts",
+      "sha256": "28687fd5d1d6768cc2e8714769f42ec8ed322b770d0197d797217f636d354d32"
+    },
+    {
+      "path": "sdk/ontology/actions/recordMeasurement.ts",
+      "sha256": "9cf24a23863340ff871fe23a903f92889c25cc949e6f4c031e002cf60b6ce9ba"
+    },
+    {
+      "path": "sdk/ontology/actions/sealChainCustody.ts",
+      "sha256": "7556e99161e789c7c1df50523ac4c458a6641301bcad354db589204eb550d084"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "41a9a73302fbfa03b231b80add7970dd0350af40aa00b9b66eed8a03d48081b8"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "ce6136a654d2d65a7962e1c9f1c8e98c178da67e7492226f3c8915bd12dce1f1"
+    },
+    {
+      "path": "sdk/ontology/objects/ChainCustodyEntry.ts",
+      "sha256": "a27e7b21c1fbe4f0dc9ca805ba5c99cf884caf8eb0c06055260c93a86a56edfe"
+    },
+    {
+      "path": "sdk/ontology/objects/FieldLabActor.ts",
+      "sha256": "916fbb309a96e0c59626b1c1e4e6d83a27dddc21afe8706d16c2ef051f5c5316"
+    },
+    {
+      "path": "sdk/ontology/objects/FieldLabSite.ts",
+      "sha256": "4d9cc979fda0f4810da46ca6d1a2d1d604a7e3925aa4d23a2032fc7524f7e7c3"
+    },
+    {
+      "path": "sdk/ontology/objects/FieldSample.ts",
+      "sha256": "c02a1d5d16bfa178c61c90658456e621b0b2f4db5f4628e50807afa066bd3ae8"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorGate.ts",
+      "sha256": "6f52f60f77e1f20ebc52f85fa2d152963887f5b0859f457d2305cc7b19cb780f"
+    },
+    {
+      "path": "sdk/ontology/objects/MeasurementRecord.ts",
+      "sha256": "ce3391e89cb171046a71667776092f8a52eb48fd36d9fcd67ae98669446c6156"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

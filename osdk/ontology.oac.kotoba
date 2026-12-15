@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-3141
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.fieldlabsciencesupport.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-3141")
+  (:iri-base "https://itonami.cloud/ns/field-lab-science-support#")
+
+  (class :field-lab-science-support/FieldSample
+    (:extends [:kotoba/Resource])
+    (:implements [:field-lab-science-support/DomainGovernedArtifact])
+    (:primary-key :field-lab-science-support/sampleId)
+    (:required [:field-lab-science-support/sampleId :field-lab-science-support/collectionSite :field-lab-science-support/sampleType :field-lab-science-support/collectedAt :field-lab-science-support/robotId :field-lab-science-support/chainCustodySealed :field-lab-science-support/actorId :field-lab-science-support/siteId])
+    (:invariant "A safety-critical gate must have requiresHumanSignOff set to true before any actor action at that gate level can execute.")
+    (:meaning "governor"))
+
+  (class :field-lab-science-support/MeasurementRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:field-lab-science-support/DomainGovernedArtifact])
+    (:primary-key :field-lab-science-support/measurementId)
+    (:required [:field-lab-science-support/measurementId :field-lab-science-support/sampleId :field-lab-science-support/measuredValue :field-lab-science-support/unitOfMeasure :field-lab-science-support/measuredAt :field-lab-science-support/instrumentId])
+    (:invariant "Every ChainCustodyEntry must reference a valid FieldSample; custody entries are append-only and cannot be modified after recording.")
+    (:meaning "store"))
+
+  (class :field-lab-science-support/GovernorGate
+    (:extends [:kotoba/Resource])
+    (:implements [:field-lab-science-support/DomainGovernedArtifact])
+    (:primary-key :field-lab-science-support/gateId)
+    (:required [:field-lab-science-support/gateId :field-lab-science-support/gateLevel :field-lab-science-support/requiresHumanSignOff :field-lab-science-support/lastEvaluatedAt :field-lab-science-support/active])
+    (:invariant "If lastHeartbeat exceeds 300 seconds from current time, the actor must be considered non-responsive and automatically halted.")
+    (:meaning "actor"))
+
+  (class :field-lab-science-support/FieldLabActor
+    (:extends [:kotoba/Resource])
+    (:implements [:field-lab-science-support/DomainGovernedArtifact])
+    (:primary-key :field-lab-science-support/actorId)
+    (:required [:field-lab-science-support/actorId :field-lab-science-support/actorName :field-lab-science-support/robotFleetId :field-lab-science-support/lastHeartbeat :field-lab-science-support/operatingMode :field-lab-science-support/gateId])
+    (:invariant "Every MeasurementRecord must be linked to exactly one FieldSample and must include a valid instrumentId for traceability.")
+    (:meaning "advisor"))
+
+  (class :field-lab-science-support/ChainCustodyEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:field-lab-science-support/DomainGovernedArtifact])
+    (:primary-key :field-lab-science-support/entryId)
+    (:required [:field-lab-science-support/entryId :field-lab-science-support/sampleId :field-lab-science-support/eventDescription :field-lab-science-support/occurredAt :field-lab-science-support/actorId])
+    (:invariant "No FieldSample may be collected at a site where protectedArea is true unless an approved GovernorGate with human sign-off exists.")
+    (:meaning "governor"))
+
+  (class :field-lab-science-support/FieldLabSite
+    (:extends [:kotoba/Resource])
+    (:implements [:field-lab-science-support/DomainGovernedArtifact])
+    (:primary-key :field-lab-science-support/siteId)
+    (:required [:field-lab-science-support/siteId :field-lab-science-support/siteName :field-lab-science-support/riskLevel :field-lab-science-support/protectedArea :field-lab-science-support/lastInspectedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A physical location where field sampling or lab analysis is conducted, with associated risk and access metadata."))
+
+  (relation :field-lab-science-support/sampleMeasurement
+    (:from :field-lab-science-support/FieldSample)
+    (:to :field-lab-science-support/MeasurementRecord)
+    (:foreign-key :field-lab-science-support/sampleId))
+
+  (relation :field-lab-science-support/actorSampleCollection
+    (:from :field-lab-science-support/FieldLabActor)
+    (:to :field-lab-science-support/FieldSample)
+    (:foreign-key :field-lab-science-support/actorId))
+
+  (relation :field-lab-science-support/gateActionApproval
+    (:from :field-lab-science-support/GovernorGate)
+    (:to :field-lab-science-support/FieldLabActor)
+    (:foreign-key :field-lab-science-support/gateId))
+
+  (relation :field-lab-science-support/siteSampleOrigin
+    (:from :field-lab-science-support/FieldLabSite)
+    (:to :field-lab-science-support/FieldSample)
+    (:foreign-key :field-lab-science-support/siteId))
+
+  (relation :field-lab-science-support/custodyLedgerEntry
+    (:from :field-lab-science-support/FieldSample)
+    (:to :field-lab-science-support/ChainCustodyEntry)
+    (:foreign-key :field-lab-science-support/sampleId))
+
+  (action :field-lab-science-support/collect-field-sample
+    (:target :field-lab-science-support/FieldSample)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Dispatches the field-sampling robot to collect a new sample at a designated site and creates the FieldSample record."))
+
+  (action :field-lab-science-support/approve-governor-gate
+    (:target :field-lab-science-support/GovernorGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records human sign-off on a high or safety-critical gate, allowing the gated actor to proceed."))
+
+  (action :field-lab-science-support/record-measurement
+    (:target :field-lab-science-support/MeasurementRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs an instrument or probe measurement result against an existing field sample."))
+
+  (action :field-lab-science-support/seal-chain-custody
+    (:target :field-lab-science-support/ChainCustodyEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a sealing event to the custody ledger and marks the sample container as sealed."))
+
+  (action :field-lab-science-support/halt-field-lab-actor
+    (:target :field-lab-science-support/FieldLabActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions the actor to halted mode, stopping all proposed actions until manually resumed."))
+
+)
