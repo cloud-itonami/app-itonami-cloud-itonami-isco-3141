@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FieldSample } from './FieldSample.js';
+import type { Isco3141ConceptNode } from './Isco3141ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,31 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FieldLabSite {
+export namespace Isco3141CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastInspectedAt'
-    | 'protectedArea'
-    | 'riskLevel'
-    | 'siteId'
-    | 'siteName'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly siteSamples: FieldSample.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco3141ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -61,33 +82,33 @@ export namespace FieldLabSite {
     /**
      *   property status: active
      *
-     *   display name: 'LastInspectedAt'
+     *   display name: 'MappingRelation'
      */
-    readonly lastInspectedAt: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProtectedArea'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly protectedArea: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly riskLevel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly siteId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteName'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly siteName: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,35 +124,35 @@ export namespace FieldLabSite {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FieldLabSite, FieldLabSite.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3141CrosswalkEdge, Isco3141CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FieldLabSite.Props = keyof FieldLabSite.Props,
-  > = $Osdk.Instance<FieldLabSite, OPTIONS, K>;
+    K extends keyof Isco3141CrosswalkEdge.Props = keyof Isco3141CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco3141CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FieldLabSite.Props = keyof FieldLabSite.Props,
+    K extends keyof Isco3141CrosswalkEdge.Props = keyof Isco3141CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FieldLabSite extends $ObjectTypeDefinition {
+export interface Isco3141CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FieldLabSite';
-  primaryKeyApiName: 'siteId';
+  apiName: 'Isco3141CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FieldLabSite.ObjectSet;
-    props: FieldLabSite.Props;
-    linksType: FieldLabSite.Links;
-    strictProps: FieldLabSite.StrictProps;
-    requiredProps: 'siteId';
-    apiName: 'FieldLabSite';
-    description: 'A physical location where field sampling or lab analysis is conducted, with associated risk and access metadata.';
-    displayName: 'Field Lab Site';
+    objectSet: Isco3141CrosswalkEdge.ObjectSet;
+    props: Isco3141CrosswalkEdge.Props;
+    linksType: Isco3141CrosswalkEdge.Links;
+    strictProps: Isco3141CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco3141CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-3141 concepts to external registries.';
+    displayName: 'ISCO-3141 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,24 +160,42 @@ export interface FieldLabSite extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      siteSamples: $ObjectMetadata.Link<FieldSample, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco3141ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'siteId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,33 +217,33 @@ export interface FieldLabSite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastInspectedAt'
+       *   display name: 'MappingRelation'
        */
-      lastInspectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProtectedArea'
+       *   display name: 'OntologyVerificationState'
        */
-      protectedArea: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      riskLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteId'
+       *   display name: 'TargetConceptCode'
        */
-      siteId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteName'
+       *   display name: 'TargetSchemeCode'
        */
-      siteName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,21 +257,21 @@ export interface FieldLabSite extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FieldLabSite';
+    rid: 'ri.Isco3141CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'siteId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FieldLabSite = {
+export const Isco3141CrosswalkEdge = {
   type: 'object',
-  apiName: 'FieldLabSite',
+  apiName: 'Isco3141CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'siteId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FieldLabSite',
+    rid: 'ri.Isco3141CrosswalkEdge',
   },
-} satisfies FieldLabSite & { internalDoNotUseMetadata: { rid: string } } as FieldLabSite;
+} satisfies Isco3141CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco3141CrosswalkEdge;

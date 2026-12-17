@@ -8,29 +8,23 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace collectFieldSample {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actorId: {
-      displayName: 'ActorId';
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    chainCustodySealed: {
-      displayName: 'ChainCustodySealed';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    collectedAt: {
-      displayName: 'CollectedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    collectionSite: {
-      displayName: 'CollectionSite';
+    codebookDigest: {
+      displayName: 'CodebookDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,28 +53,34 @@ export namespace collectFieldSample {
       nullable: false;
       type: 'string';
     };
-    robotId: {
-      displayName: 'RobotId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    sampleId: {
-      displayName: 'SampleId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    sampleType: {
-      displayName: 'SampleType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    siteId: {
-      displayName: 'SiteId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -98,16 +98,14 @@ export namespace collectFieldSample {
   };
 
   /**
-   * Dispatches the field-sampling robot to collect a new sample at a designated site and creates the FieldSample record.
+   * Confirm ISCO-3141 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
-    readonly actorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
 
-    readonly chainCustodySealed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly collectedAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly collectionSite: ActionParam.PrimitiveType<'string'>;
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -117,13 +115,15 @@ export namespace collectFieldSample {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly robotId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sampleId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sampleType: ActionParam.PrimitiveType<'string'>;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly siteId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +133,70 @@ export namespace collectFieldSample {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Dispatches the field-sampling robot to collect a new sample at a designated site and creates the FieldSample record.
+     * Confirm ISCO-3141 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: collectFieldSample.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<collectFieldSample.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Dispatches the field-sampling robot to collect a new sample at a designated site and creates the FieldSample record.
+ * Confirm ISCO-3141 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [actorId]
- * @param {ActionParam.PrimitiveType<"boolean">} [chainCustodySealed]
- * @param {ActionParam.PrimitiveType<"timestamp">} collectedAt
- * @param {ActionParam.PrimitiveType<"string">} collectionSite
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [robotId]
- * @param {ActionParam.PrimitiveType<"string">} sampleId
- * @param {ActionParam.PrimitiveType<"string">} sampleType
- * @param {ActionParam.PrimitiveType<"string">} [siteId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface collectFieldSample extends ActionDefinition<collectFieldSample.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'collectFieldSample';
-    description: 'Dispatches the field-sampling robot to collect a new sample at a designated site and creates the FieldSample record.';
-    displayName: 'Collect Field Sample';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISCO-3141 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      FieldSample: {
+      Isco3141SchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: collectFieldSample.ParamsDefinition;
-    rid: 'ri.action.collect-field-sample';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'collect-field-sample';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: collectFieldSample.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'collectFieldSample';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'collect-field-sample';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const collectFieldSample: collectFieldSample = {
-  apiName: 'collectFieldSample',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'collect-field-sample',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };

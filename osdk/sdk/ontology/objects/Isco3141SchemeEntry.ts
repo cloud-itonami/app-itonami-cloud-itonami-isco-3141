@@ -1,10 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MeasurementRecord } from './MeasurementRecord.js';
-import type { FieldLabActor } from './FieldLabActor.js';
-import type { FieldLabSite } from './FieldLabSite.js';
-import type { ChainCustodyEntry } from './ChainCustodyEntry.js';
+import type { Isco3141ConceptNode } from './Isco3141ConceptNode.js';
+import type { Isco3141Receipt } from './Isco3141Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,55 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FieldSample {
+export namespace Isco3141SchemeEntry {
   export type PropertyKeys =
-    | 'actorId'
-    | 'chainCustodySealed'
-    | 'collectedAt'
-    | 'collectionSite'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'robotId'
-    | 'sampleId'
-    | 'sampleType'
-    | 'siteId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly collectingActor: $SingleLinkAccessor<FieldLabActor>;
-    readonly custodyEntries: ChainCustodyEntry.ObjectSet;
-    readonly measurements: MeasurementRecord.ObjectSet;
-    readonly originatingSite: $SingleLinkAccessor<FieldLabSite>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isco3141ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isco3141Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly actorId: $PropType['string'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ChainCustodySealed'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly chainCustodySealed: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CollectedAt'
+     *   display name: 'CodebookDigest'
      */
-    readonly collectedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CollectionSite'
-     */
-    readonly collectionSite: $PropType['string'] | undefined;
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,27 +88,33 @@ export namespace FieldSample {
     /**
      *   property status: active
      *
-     *   display name: 'RobotId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly robotId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SampleId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sampleId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SampleType'
+     *   display name: 'RevisionLabel'
      */
-    readonly sampleType: $PropType['string'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteId'
+     *   display name: 'SchemeCode'
      */
-    readonly siteId: $PropType['string'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -130,35 +130,35 @@ export namespace FieldSample {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FieldSample, FieldSample.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3141SchemeEntry, Isco3141SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FieldSample.Props = keyof FieldSample.Props,
-  > = $Osdk.Instance<FieldSample, OPTIONS, K>;
+    K extends keyof Isco3141SchemeEntry.Props = keyof Isco3141SchemeEntry.Props,
+  > = $Osdk.Instance<Isco3141SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FieldSample.Props = keyof FieldSample.Props,
+    K extends keyof Isco3141SchemeEntry.Props = keyof Isco3141SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FieldSample extends $ObjectTypeDefinition {
+export interface Isco3141SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FieldSample';
-  primaryKeyApiName: 'sampleId';
+  apiName: 'Isco3141SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FieldSample.ObjectSet;
-    props: FieldSample.Props;
-    linksType: FieldSample.Links;
-    strictProps: FieldSample.StrictProps;
-    requiredProps: 'sampleId';
-    apiName: 'FieldSample';
-    description: 'A physical soil, water, or crop sample collected by the field-sampling robot and tracked through chain-of-custody.';
-    displayName: 'Field Sample';
+    objectSet: Isco3141SchemeEntry.ObjectSet;
+    props: Isco3141SchemeEntry.Props;
+    linksType: Isco3141SchemeEntry.Links;
+    strictProps: Isco3141SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isco3141SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISCO-3141).';
+    displayName: 'ISCO-3141 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -166,45 +166,39 @@ export interface FieldSample extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      collectingActor: $ObjectMetadata.Link<FieldLabActor, false>;
-      custodyEntries: $ObjectMetadata.Link<ChainCustodyEntry, true>;
-      measurements: $ObjectMetadata.Link<MeasurementRecord, true>;
-      originatingSite: $ObjectMetadata.Link<FieldLabSite, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isco3141ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isco3141Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sampleId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActorId'
+       *   display name: 'CanonicalParentScheme'
        */
-      actorId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ChainCustodySealed'
+       *   display name: 'CanonicalTargetId'
        */
-      chainCustodySealed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CollectedAt'
+       *   display name: 'CodebookDigest'
        */
-      collectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CollectionSite'
-       */
-      collectionSite: $PropertyDef<'string', 'nullable', 'single'>;
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -232,27 +226,33 @@ export interface FieldSample extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RobotId'
+       *   display name: 'OntologyVerificationState'
        */
-      robotId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SampleId'
+       *   display name: 'RepositoryAnchorId'
        */
-      sampleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SampleType'
+       *   display name: 'RevisionLabel'
        */
-      sampleType: $PropertyDef<'string', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteId'
+       *   display name: 'SchemeCode'
        */
-      siteId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -266,21 +266,21 @@ export interface FieldSample extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FieldSample';
+    rid: 'ri.Isco3141SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'sampleId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FieldSample = {
+export const Isco3141SchemeEntry = {
   type: 'object',
-  apiName: 'FieldSample',
+  apiName: 'Isco3141SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sampleId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FieldSample',
+    rid: 'ri.Isco3141SchemeEntry',
   },
-} satisfies FieldSample & { internalDoNotUseMetadata: { rid: string } } as FieldSample;
+} satisfies Isco3141SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isco3141SchemeEntry;

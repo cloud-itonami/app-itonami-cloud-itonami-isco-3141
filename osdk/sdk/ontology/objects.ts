@@ -1,6 +1,6 @@
-export { ChainCustodyEntry } from './objects/ChainCustodyEntry.js';
-export { FieldLabActor } from './objects/FieldLabActor.js';
-export { FieldLabSite } from './objects/FieldLabSite.js';
-export { FieldSample } from './objects/FieldSample.js';
-export { GovernorGate } from './objects/GovernorGate.js';
-export { MeasurementRecord } from './objects/MeasurementRecord.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco3141ConceptNode } from './objects/Isco3141ConceptNode.js';
+export { Isco3141CrosswalkEdge } from './objects/Isco3141CrosswalkEdge.js';
+export { Isco3141Receipt } from './objects/Isco3141Receipt.js';
+export { Isco3141SchemeEntry } from './objects/Isco3141SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
